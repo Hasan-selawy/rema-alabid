@@ -3,7 +3,7 @@
 Arabic RTL, mobile-first, single static page (no build step). Open `index.html` through any static server to preview.
 
 ## How contact works
-- Every "احجزي جلستك" button opens WhatsApp to +962 78 821 2661 with a message already written.
+- Every "احجز جلستك" button opens WhatsApp to +962 78 821 2661 with a message already written.
 - Each service card opens WhatsApp with a question about that service.
 - The request form (name, session type, place, preferred time, note) opens WhatsApp with everything filled in. Nothing is stored by the site; the visitor presses send in WhatsApp. Inside Instagram's in-app browser it opens in the same tab.
 

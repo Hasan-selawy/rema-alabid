@@ -55,29 +55,29 @@ h1 em, h2 em, blockquote em { font-style: normal; font-weight: 400; color: var(-
 .primary:hover { background: var(--olive-deep); transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgb(36 59 48 / .8); }
 .primary:active { transform: translateY(0); }
 
-/* Hero booking button: a slow breathing ring and a light sweep, so it is the one thing on the first screen that moves */
-.hero-actions .primary {
+/* Booking buttons (hero + header): a slow breathing ring and a light sweep, so they are the things on the first screen that move */
+.hero-actions .primary { padding: 18px 38px; font-size: 16px; }
+.hero-actions .primary, .nav-cta {
   position: relative; isolation: isolate;
-  padding: 18px 38px; font-size: 16px;
   background:
     linear-gradient(110deg, transparent 38%, rgb(255 255 255 / .34) 50%, transparent 62%) -20% 0 / 250% 100% no-repeat,
     linear-gradient(135deg, #607d6d, var(--olive-deep));
   box-shadow: 0 16px 32px -14px rgb(36 59 48 / .75), inset 0 1px 0 rgb(255 255 255 / .2);
 }
-.hero-actions .primary:hover { box-shadow: 0 20px 36px -16px rgb(36 59 48 / .85), inset 0 1px 0 rgb(255 255 255 / .2); }
-.hero-actions .primary::before, .hero-actions .primary::after {
+.hero-actions .primary:hover, .nav-cta:hover { box-shadow: 0 20px 36px -16px rgb(36 59 48 / .85), inset 0 1px 0 rgb(255 255 255 / .2); }
+.hero-actions .primary::before, .hero-actions .primary::after, .nav-cta::before, .nav-cta::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
   border-radius: inherit; border: 2px solid var(--olive);
   opacity: 0; pointer-events: none;
 }
-.hero-actions .primary i { transition: transform .4s var(--ease-out); }
-.hero-actions .primary:hover i { transform: rotate(-14deg) scale(1.12); }
+.hero-actions .primary i, .nav-cta i { transition: transform .4s var(--ease-out); }
+.hero-actions .primary:hover i, .nav-cta:hover i { transform: rotate(-14deg) scale(1.12); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-actions .primary { animation: sheen 4.8s var(--ease-out) 1.4s infinite; }
-  .hero-actions .primary::before { animation: breathe 2.8s var(--ease-out) 1.2s infinite; }
-  .hero-actions .primary::after { animation: breathe 2.8s var(--ease-out) 2.6s infinite; }
-  .hero-actions .primary:hover, .hero-actions .primary:hover::before, .hero-actions .primary:hover::after { animation-play-state: paused; }
+  .hero-actions .primary, .nav-cta { animation: sheen 4.8s var(--ease-out) 1.4s infinite; }
+  .hero-actions .primary::before, .nav-cta::before { animation: breathe 2.8s var(--ease-out) 1.2s infinite; }
+  .hero-actions .primary::after, .nav-cta::after { animation: breathe 2.8s var(--ease-out) 2.6s infinite; }
+  :is(.hero-actions .primary, .nav-cta):hover, :is(.hero-actions .primary, .nav-cta):hover::before, :is(.hero-actions .primary, .nav-cta):hover::after { animation-play-state: paused; }
   @keyframes sheen { 0% { background-position: -20% 0, 0 0; } 28%, 100% { background-position: 120% 0, 0 0; } }
   @keyframes breathe { 0% { opacity: .85; transform: none; } 100% { opacity: 0; transform: scale(1.13, 1.45); } }
 }
@@ -99,9 +99,9 @@ h1 em, h2 em, blockquote em { font-style: normal; font-weight: 400; color: var(-
 .site-header nav { display: flex; gap: 30px; font-size: 14px; font-weight: 500; }
 .site-header nav a { padding-block: 6px; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
 .site-header nav a:hover { color: var(--olive); border-color: var(--sage-soft); }
-.nav-cta { background: var(--ink); color: #fff; padding: 11px 22px; border-radius: 100px; font-size: 14px; font-weight: 500; display: inline-flex; gap: 10px; align-items: center; transition: background-color .2s; }
+.nav-cta { color: #fff; padding: 11px 22px; border-radius: 100px; font-size: 14px; font-weight: 600; display: inline-flex; gap: 10px; align-items: center; transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
 .nav-cta i { font-size: 19px; }
-.nav-cta:hover { background: var(--olive); }
+.nav-cta:hover { transform: translateY(-2px); }
 .menu-toggle { display: none; background: none; border: 0; color: var(--ink); font-size: 28px; padding: 6px; cursor: pointer; }
 
 /* Hero */
