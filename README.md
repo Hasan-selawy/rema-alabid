@@ -18,7 +18,7 @@ All courses live in `courses.js`. To add one, copy a `{ ... }` block, paste it a
 
 ## Files
 - `index.html`, `style.css`, `script.js`, `courses.js`
-- `assets/rema-portrait.jpg` (hero), `assets/rema-notebook.jpg` (about), `assets/courses/` (posters)
+- `assets/rema-portrait.jpg` (hero), `assets/rema-with-cat.jpg` (about), `assets/rema-notebook.jpg` (course cover), `assets/courses/` (posters)
 
 ## Hosting
 - Live on GitHub Pages: https://hasan-selawy.github.io/rema-alabid/ (repo `Hasan-selawy/rema-alabid`, branch `main`). Opens on every network we tried.
