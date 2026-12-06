@@ -3,7 +3,7 @@
 
    status:    'open' = التسجيل مفتوح   'soon' = قريبًا   'done' = انتهت
    groupLink: the WhatsApp group invite link (https://chat.whatsapp.com/...).
-              While it is empty, "سجّلي" opens a WhatsApp message to Rema instead.
+              While it is empty, "سجّل" opens a WhatsApp message to Rema instead.
    image:     a poster in assets/courses/ (optional). */
 window.COURSES = [
   {

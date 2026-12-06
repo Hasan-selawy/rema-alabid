@@ -11,7 +11,7 @@ const menu = document.getElementById('siteNav');
 const setMenu = (open) => {
   menu.classList.toggle('open', open);
   menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.setAttribute('aria-label', open ? 'سكّري القائمة' : 'افتحي القائمة');
+  menuButton.setAttribute('aria-label', open ? 'سكّر القائمة' : 'افتح القائمة');
   menuButton.firstElementChild.className = open ? 'ph ph-x' : 'ph ph-list';
 };
 menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
@@ -28,8 +28,8 @@ faqItems.forEach((item) => item.addEventListener('toggle', () => {
 const courses = window.COURSES || [];
 const STATUS = {
   open: { label: 'التسجيل مفتوح', cta: 'التفاصيل والتسجيل' },
-  soon: { label: 'قريبًا', cta: 'شوفي التفاصيل' },
-  done: { label: 'انتهت', cta: 'شوفي شو حكينا فيه' },
+  soon: { label: 'قريبًا', cta: 'شوف التفاصيل' },
+  done: { label: 'انتهت', cta: 'شوف شو حكينا فيه' },
 };
 const ORDER = { open: 0, soon: 1, done: 2 };
 const esc = (text = '') => String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -54,20 +54,20 @@ courseList.innerHTML = sorted.map((c, i) => `
       <ul class="course-meta">${metaItems(c)}</ul>
       <button class="course-more" type="button" data-course="${esc(c.id)}" aria-haspopup="dialog">${STATUS[c.status].cta} <i class="ph ph-arrow-left" aria-hidden="true"></i></button>
     </div>
-  </article>`).join('') || '<p class="course-empty">ما في دورات حاليًا. تابعيني ع إنستغرام عشان تعرفي أول بأول.</p>';
+  </article>`).join('') || '<p class="course-empty">ما في دورات حاليًا. تابعني ع إنستغرام عشان تعرف أول بأول.</p>';
 
 const dialog = document.getElementById('courseDialog');
 const dialogBody = document.getElementById('courseDialogBody');
 const registerAction = (c) => {
   if (c.status === 'open') {
-    const href = c.groupLink || waLink(`حابة أسجل بدورة "${c.title}".`);
+    const href = c.groupLink || waLink(`بدي أسجل بدورة "${c.title}".`);
     const note = c.groupLink ? 'رح ينفتح جروب الدورة ع الواتساب.' : 'رح ينفتح الواتساب ورسالة التسجيل جاهزة.';
-    return `<a class="button primary" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>سجّلي بالدورة</a><p>${note}</p>`;
+    return `<a class="button primary" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>سجّل بالدورة</a><p>${note}</p>`;
   }
   if (c.status === 'soon') {
-    return `<a class="button primary" href="${esc(waLink(`حابة تخبريني لما يفتح التسجيل بدورة "${c.title}".`))}" target="_blank" rel="noopener noreferrer"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>خبّريني لما يفتح التسجيل</a>`;
+    return `<a class="button primary" href="${esc(waLink(`ممكن تخبريني لما يفتح التسجيل بدورة "${c.title}".`))}" target="_blank" rel="noopener noreferrer"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>خبّرني لما يفتح التسجيل</a>`;
   }
-  return `<p>هاي الدورة خلصت. إذا حابّة تنعاد، ابعتيلي ع <a href="${esc(waLink(`حابة أعرف إذا دورة "${c.title}" رح تنعاد.`))}" target="_blank" rel="noopener noreferrer">الواتساب</a>.</p>`;
+  return `<p>هاي الدورة خلصت. إذا بدك تنعاد، ابعتلي ع <a href="${esc(waLink(`بدي أعرف إذا دورة "${c.title}" رح تنعاد.`))}" target="_blank" rel="noopener noreferrer">الواتساب</a>.</p>`;
 };
 const openCourse = (id) => {
   const c = courses.find((course) => course.id === id);
@@ -169,13 +169,13 @@ form.addEventListener('submit', (event) => {
   const invalid = required.filter((input) => !checkInput(input));
   if (invalid.length) {
     invalid[0].focus();
-    setStatus('كمّلي الخانات المطلوبة لو سمحتِ.', 'bad');
+    setStatus('كمّل الخانات المطلوبة لو سمحت.', 'bad');
     return;
   }
 
   const data = new FormData(form);
   const lines = [
-    'مرحبا أستاذة ريما، حابة أحجز جلسة.',
+    'مرحبا أستاذة ريما، بدي أحجز جلسة.',
     '',
     `الاسم: ${data.get('name').trim()}`,
     `نوع الجلسة: ${data.get('service')}`,
@@ -190,5 +190,5 @@ form.addEventListener('submit', (event) => {
   const tab = window.open(url, '_blank');
   if (tab) tab.opener = null;
   else window.location.href = url;
-  setStatus('فتحنالك الواتساب ورسالتك جاهزة، بس اضغطي إرسال هناك.', 'ok');
+  setStatus('فتحنالك الواتساب ورسالتك جاهزة، بس اضغط إرسال هناك.', 'ok');
 });
