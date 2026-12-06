@@ -11,7 +11,7 @@ Arabic RTL, mobile-first, single static page (no build step). Open `index.html` 
 All courses live in `courses.js`. To add one, copy a `{ ... }` block, paste it at the top of the list and edit it.
 
 - `status`: `'open'` shows "التسجيل مفتوح", `'soon'` shows "قريبًا", `'done'` shows "انتهت". Change it by hand when a course opens or ends.
-- `groupLink`: paste the course's WhatsApp group invite link (`https://chat.whatsapp.com/...`). "سجّلي بالدورة" then opens the group. While it is empty, the button opens a WhatsApp message to Rema instead.
+- `groupLink`: paste the course's WhatsApp group invite link (`https://chat.whatsapp.com/...`). "سجّل بالدورة" then opens the group. While it is empty, the button opens a WhatsApp message to Rema instead.
 - `image`: optional poster in `assets/courses/`.
 - While a course is `open`, a slim strip above the header links to it.
 - Each course has its own shareable link: `<site address>/#<id>`, for example `/#hayat-bewaee` opens "حياة بوعي" directly (good for Instagram stories).

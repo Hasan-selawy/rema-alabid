@@ -25,6 +25,6 @@ window.COURSES = [
       'علاقاتي وحدودي الصحية',
       'أختار حياتي بوعي',
     ],
-    groupLink: '',
+    groupLink: 'https://chat.whatsapp.com/C8Ax4wJaqQOCF8y8DZOSTY',
   },
 ];
