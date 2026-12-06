@@ -21,10 +21,11 @@ All courses live in `courses.js`. To add one, copy a `{ ... }` block, paste it a
 - `assets/rema-portrait.jpg` (hero), `assets/rema-notebook.jpg` (about), `assets/courses/` (posters)
 
 ## Hosting
-- Live on GitHub Pages: https://hasan-selawy.github.io/rema-alabid/ (repo `Hasan-selawy/rema-alabid`, branch `main`). Opens from Jordan.
+- Live on GitHub Pages: https://hasan-selawy.github.io/rema-alabid/ (repo `Hasan-selawy/rema-alabid`, branch `main`). Opens on every network we tried.
 - To update the site: edit the files, then `git add -A && git commit -m "..." && git push`. GitHub republishes in about a minute.
 - A custom domain can be added later in the repo's Settings, Pages.
-- Not used: Vercel (`rema-alabid.vercel.app` is deployed, but Jordanian networks block every `*.vercel.app` address) and an unpublished Lovable copy.
+- Also live on Vercel: https://rema-alabid.vercel.app (project `rema-alabid`). It opens on mobile data, but some home internet providers in Jordan reset connections to every `*.vercel.app` address. A custom domain pointed at Vercel avoids that. Redeploy with `npx vercel deploy --prod --name rema-alabid`.
+- An unpublished Lovable copy also exists (free credits ran out).
 
 ## Still to confirm
 - The WhatsApp group link for "حياة بوعي".
