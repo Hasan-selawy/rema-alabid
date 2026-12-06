@@ -44,17 +44,20 @@ const metaItems = (c) => [
 
 const courseList = document.getElementById('courseList');
 const sorted = [...courses].sort((a, b) => ORDER[a.status] - ORDER[b.status]);
-courseList.innerHTML = sorted.map((c, i) => `
-  <article class="course-card is-${c.status}${i === 0 && c.status !== 'done' ? ' is-featured' : ''}">
-    ${c.image ? `<div class="course-media"><img src="${esc(c.image)}" alt="" loading="lazy" decoding="async"></div>` : ''}
-    <div class="course-body">
-      <span class="status status-${c.status}">${STATUS[c.status].label}</span>
-      <h3>${esc(c.title)}</h3>
-      <p>${esc(c.summary)}</p>
-      <ul class="course-meta">${metaItems(c)}</ul>
-      <button class="course-more" type="button" data-course="${esc(c.id)}" aria-haspopup="dialog">${STATUS[c.status].cta} <i class="ph ph-arrow-left" aria-hidden="true"></i></button>
-    </div>
-  </article>`).join('') || '<p class="course-empty">ما في دورات حاليًا. تابعني ع إنستغرام عشان تعرف أول بأول.</p>';
+courseList.innerHTML = sorted.map((c, i) => {
+  const cover = c.cover || c.image;
+  return `
+    <article class="course-card is-${c.status}${i === 0 && c.status !== 'done' ? ' is-featured' : ''}">
+      ${cover ? `<div class="course-media${c.cover ? ' is-photo' : ''}"><img src="${esc(cover)}" alt="" loading="lazy" decoding="async"></div>` : ''}
+      <div class="course-body">
+        <span class="status status-${c.status}">${STATUS[c.status].label}</span>
+        <h3>${esc(c.title)}</h3>
+        <p>${esc(c.summary)}</p>
+        <ul class="course-meta">${metaItems(c)}</ul>
+        <button class="course-more" type="button" data-course="${esc(c.id)}" aria-haspopup="dialog">${STATUS[c.status].cta} <i class="ph ph-arrow-left" aria-hidden="true"></i></button>
+      </div>
+    </article>`;
+}).join('') || '<p class="course-empty">ما في دورات حاليًا. تابعني ع إنستغرام عشان تعرف أول بأول.</p>';
 
 const dialog = document.getElementById('courseDialog');
 const dialogBody = document.getElementById('courseDialogBody');

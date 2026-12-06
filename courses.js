@@ -4,7 +4,8 @@
    status:    'open' = التسجيل مفتوح   'soon' = قريبًا   'done' = انتهت
    groupLink: the WhatsApp group invite link (https://chat.whatsapp.com/...).
               While it is empty, "سجّل" opens a WhatsApp message to Rema instead.
-   image:     a poster in assets/courses/ (optional). */
+   image:     optional poster for the details dialog and default card image.
+   cover:     optional photo to show on the course card instead of the poster. */
 window.COURSES = [
   {
     id: 'hayat-bewaee',
@@ -12,6 +13,7 @@ window.COURSES = [
     title: 'حياة بوعي',
     summary: 'رحلة لاكتشاف الذات، وفهم المشاعر، وبناء علاقات أكثر وعيًا.',
     image: 'assets/courses/hayat-bewaee-cover.jpg',
+    cover: 'assets/rema-notebook.jpg',
     start: 'السبت 12/12/2026',
     time: '7 مساءً',
     sessions: '6 لقاءات تفاعلية',

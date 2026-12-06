@@ -213,6 +213,7 @@ h1 em, h2 em, blockquote em { font-style: normal; font-weight: 400; color: var(-
 .course-card:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -28px rgb(36 59 48 / .45); }
 .course-media { background: var(--sage); aspect-ratio: 4 / 3; overflow: hidden; }
 .course-media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .8s var(--ease-out); }
+.course-media.is-photo img { object-position: center 54%; }
 .course-card:hover .course-media img { transform: scale(1.03); }
 .course-body { padding: 24px 26px 22px; display: flex; flex-direction: column; flex: 1; }
 .course-body h3 { font-size: 24px; font-weight: 600; line-height: 1.5; margin: 14px 0 6px; }
